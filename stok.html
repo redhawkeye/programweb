@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informasi Bahan Ajar SITTA UT</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body data-page="stok" class="app-page">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">SITTA UT</div>
+        <p class="sidebar-copy">Informasi stok bahan ajar ditampilkan dinamis dari data dummy.</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <a class="nav-link" href="dashboard.html">Dashboard Menu</a>
+        <a class="nav-link is-active" href="stok.html">Informasi Bahan Ajar</a>
+        <a class="nav-link" href="tracking.html">Tracking Pengiriman</a>
+        <details class="nav-group" open>
+          <summary class="nav-link nav-link--group">Laporan</summary>
+          <div class="nav-subnav">
+            <a class="nav-sublink" href="dashboard.html#laporan-progress">Monitoring Progress DO Bahan Ajar</a>
+            <a class="nav-sublink" href="dashboard.html#rekap-bahan-ajar">Rekap Bahan Ajar</a>
+          </div>
+        </details>
+        <a class="nav-link" href="dashboard.html#histori-transaksi">Histori Transaksi Bahan Ajar</a>
+      </nav>
+
+      <section class="sidebar-user panel">
+        <p class="eyebrow">Operator Aktif</p>
+        <h2 data-user-name>Pengguna</h2>
+        <p class="meta-line"><strong>Peran:</strong> <span data-user-role>-</span></p>
+        <p class="meta-line"><strong>Lokasi:</strong> <span data-user-location>-</span></p>
+        <button type="button" class="ghost-button ghost-button--full" data-action="logout">
+          Logout
+        </button>
+      </section>
+    </aside>
+
+    <div class="page-panel">
+      <header class="page-header panel">
+        <div>
+          <p class="eyebrow">Informasi Stok Bahan Ajar</p>
+          <h1>Katalog stok bahan ajar</h1>
+          <p class="lead-copy">
+            Data stok diambil dari <code>data.js</code> dan dapat ditambah secara dinamis melalui JavaScript DOM.
+          </p>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Filter</p>
+              <h2>Temukan bahan ajar</h2>
+            </div>
+            <div class="summary-chip">
+              Total item tampil: <strong data-stock-count>0</strong>
+            </div>
+          </div>
+
+          <div id="stock-overview" class="stock-overview" aria-label="Ringkasan stok"></div>
+
+          <div class="toolbar stock-toolbar">
+            <div class="form-field toolbar-field toolbar-field--search">
+              <label for="stock-search">Cari nama atau kode barang</label>
+              <input id="stock-search" type="search" placeholder="Cari bahan ajar..." />
+            </div>
+            <div class="form-field toolbar-field">
+              <label for="stock-filter">Filter lokasi</label>
+              <select id="stock-filter">
+                <option value="">Semua lokasi</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <button id="clear-stock-filters" type="button" class="ghost-button ghost-button--compact">
+                Reset Filter
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-feedback">
+            <p id="stock-filter-status" class="filter-status">Menampilkan semua bahan ajar yang tersedia.</p>
+          </div>
+
+          <div id="stock-grid" class="stock-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="split-layout">
+          <div class="panel stock-table-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Tabel Stok</p>
+                <h2>Daftar bahan ajar</h2>
+                <p class="section-copy">
+                  Gunakan tabel ini untuk mengecek kode barang, lokasi distribusi, dan kondisi stok dengan cepat.
+                </p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cover</th>
+                    <th>Kode Lokasi</th>
+                    <th>Kode Barang</th>
+                    <th>Nama Barang</th>
+                    <th>Jenis</th>
+                    <th>Edisi</th>
+                    <th>Stok</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="panel stock-form-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Tambah Baris Baru</p>
+                <h2>Form stok bahan ajar</h2>
+                <p class="section-copy">
+                  Isi form berikut untuk menambah stok baru. Preview cover akan berubah otomatis sesuai pilihan.
+                </p>
+              </div>
+            </div>
+
+            <form id="stock-form" class="form-grid" novalidate>
+              <div class="form-field">
+                <label for="kode-lokasi">Kode Lokasi</label>
+                <input id="kode-lokasi" name="kodeLokasi" type="text" placeholder="Contoh: 0JKT02" />
+                <p class="field-error" data-error-for="kodeLokasi"></p>
+              </div>
+              <div class="form-field">
+                <label for="kode-barang">Kode Barang</label>
+                <input id="kode-barang" name="kodeBarang" type="text" placeholder="Contoh: EKMA4201" />
+                <p class="field-error" data-error-for="kodeBarang"></p>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="nama-barang">Nama Barang</label>
+                <input id="nama-barang" name="namaBarang" type="text" placeholder="Nama bahan ajar" />
+                <p class="field-error" data-error-for="namaBarang"></p>
+              </div>
+              <div class="form-field">
+                <label for="jenis-barang">Jenis Barang</label>
+                <select id="jenis-barang" name="jenisBarang">
+                  <option value="">Pilih jenis</option>
+                  <option value="BMP">BMP</option>
+                  <option value="Modul">Modul</option>
+                  <option value="Praktikum">Praktikum</option>
+                </select>
+                <p class="field-error" data-error-for="jenisBarang"></p>
+              </div>
+              <div class="form-field">
+                <label for="edisi">Edisi</label>
+                <input id="edisi" name="edisi" type="text" placeholder="Contoh: 1" />
+                <p class="field-error" data-error-for="edisi"></p>
+              </div>
+              <div class="form-field">
+                <label for="stok">Jumlah Stok</label>
+                <input id="stok" name="stok" type="number" min="0" placeholder="0" />
+                <p class="field-error" data-error-for="stok"></p>
+              </div>
+              <div class="form-field">
+                <label for="cover">Cover</label>
+                <select id="cover" name="cover">
+                  <option value="">Pilih cover</option>
+                  <option value="assets/img/pengantar_komunikasi.jpg">Pengantar Ilmu Komunikasi</option>
+                  <option value="assets/img/manajemen_keuangan.jpg">Manajemen Keuangan</option>
+                  <option value="assets/img/kepemimpinan.jpg">Kepemimpinan</option>
+                  <option value="assets/img/mikrobiologi.jpg">Mikrobiologi Dasar</option>
+                  <option value="assets/img/paud_perkembangan.jpeg">Perkembangan Anak Usia Dini</option>
+                </select>
+                <p class="field-error" data-error-for="cover"></p>
+              </div>
+              <div class="cover-preview">
+                <img id="cover-preview" src="assets/img/pengantar_komunikasi.jpg" alt="Preview cover bahan ajar" />
+              </div>
+              <div class="form-actions form-actions--full">
+                <button type="submit" class="primary-button">Tambah Stok</button>
+                <button type="reset" class="secondary-button">Bersihkan Form</button>
+              </div>
+            </form>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <small>Demo SITTA UT <span data-current-year></span></small>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login SITTA UT</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body data-page="login" class="auth-page">
+  <a class="skip-link" href="#login-panel">Lewati ke form login</a>
+
+  <div class="auth-layout auth-layout--simple">
+    <main id="login-panel" class="auth-panel auth-panel--simple">
+      <section class="panel auth-card auth-card--simple" aria-labelledby="login-title">
+        <div class="auth-card__header">
+          <div class="brand-mark">SITTA UT</div>
+          <h1 id="login-title">Login</h1>
+        </div>
+
+        <form id="login-form" class="form-stack" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="nama@ut.ac.id" />
+            <p class="field-error" data-error-for="email"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password"
+              placeholder="Masukkan password" />
+            <p class="field-error" data-error-for="password"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button">Login</button>
+          </div>
+        </form>
+
+        <div class="inline-actions">
+          <button type="button" class="ghost-button" data-open-modal="forgot-modal">
+            Lupa Password
+          </button>
+          <button type="button" class="ghost-button" data-open-modal="register-modal">
+            Daftar
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="modal" id="forgot-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+      <button class="modal-close" type="button" data-close-modal="forgot-modal" aria-label="Tutup modal">
+        X
+      </button>
+      <div class="panel-head">
+        <h2 id="forgot-title">Lupa Password</h2>
+      </div>
+      <form id="forgot-form" class="form-stack" novalidate>
+        <div class="form-field">
+          <label for="forgot-email">Email akun</label>
+          <input id="forgot-email" name="email" type="email" placeholder="nama@ut.ac.id" />
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-button">Kirim Instruksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="register-modal" hidden>
+    <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="register-title">
+      <button class="modal-close" type="button" data-close-modal="register-modal" aria-label="Tutup modal">
+        X
+      </button>
+      <div class="panel-head">
+        <h2 id="register-title">Daftar</h2>
+      </div>
+      <form id="register-form" class="form-grid" novalidate>
+        <div class="form-field">
+          <label for="register-nama">Nama lengkap</label>
+          <input id="register-nama" name="nama" type="text" placeholder="Nama pengguna" />
+          <p class="field-error" data-error-for="nama"></p>
+        </div>
+        <div class="form-field">
+          <label for="register-email">Email</label>
+          <input id="register-email" name="email" type="email" placeholder="nama@ut.ac.id" />
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+        <div class="form-field">
+          <label for="register-role">Peran</label>
+          <select id="register-role" name="role">
+            <option value="">Pilih peran</option>
+            <option value="UPBJJ-UT">UPBJJ-UT</option>
+            <option value="Puslaba">Puslaba</option>
+            <option value="Fakultas">Fakultas</option>
+            <option value="Administrator">Administrator</option>
+          </select>
+          <p class="field-error" data-error-for="role"></p>
+        </div>
+        <div class="form-field">
+          <label for="register-lokasi">Lokasi</label>
+          <input id="register-lokasi" name="lokasi" type="text" placeholder="Contoh: UPBJJ Bandung" />
+          <p class="field-error" data-error-for="lokasi"></p>
+        </div>
+        <div class="form-field form-field--full">
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" placeholder="Minimal 6 karakter" />
+          <p class="field-error" data-error-for="password"></p>
+        </div>
+        <div class="form-actions form-actions--full">
+          <button type="submit" class="primary-button">Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

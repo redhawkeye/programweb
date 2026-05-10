@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard SITTA UT</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body data-page="dashboard" class="app-page">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">SITTA UT</div>
+        <p class="sidebar-copy">Pusat kendali distribusi bahan ajar untuk kebutuhan UT-Daerah.</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <a class="nav-link is-active" href="dashboard.html">Dashboard Menu</a>
+        <a class="nav-link" href="stok.html">Informasi Bahan Ajar</a>
+        <a class="nav-link" href="tracking.html">Tracking Pengiriman</a>
+        <details class="nav-group" open>
+          <summary class="nav-link nav-link--group">Laporan</summary>
+          <div class="nav-subnav">
+            <a class="nav-sublink" href="#laporan-progress">Monitoring Progress DO Bahan Ajar</a>
+            <a class="nav-sublink" href="#rekap-bahan-ajar">Rekap Bahan Ajar</a>
+          </div>
+        </details>
+        <a class="nav-link" href="#histori-transaksi">Histori Transaksi Bahan Ajar</a>
+      </nav>
+
+      <section class="sidebar-user panel">
+        <p class="eyebrow">Operator Aktif</p>
+        <h2 data-user-name>Pengguna</h2>
+        <p class="meta-line"><strong>Peran:</strong> <span data-user-role>-</span></p>
+        <p class="meta-line"><strong>Lokasi:</strong> <span data-user-location>-</span></p>
+        <button type="button" class="ghost-button ghost-button--full" data-action="logout">
+          Logout
+        </button>
+      </section>
+    </aside>
+
+    <div class="page-panel">
+      <header class="page-header panel">
+        <div>
+          <p class="eyebrow">Dashboard SITTA</p>
+          <h1><span data-greeting>Selamat datang</span>, <span data-user-name>Pengguna</span></h1>
+          <p class="lead-copy">
+            Pantau stok, progres delivery order, dan histori transaksi bahan ajar dari satu halaman.
+          </p>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <section class="metrics-grid" id="summary-grid" aria-label="Ringkasan statistik"></section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Tracking Cepat</p>
+              <h2>Nomor delivery order</h2>
+            </div>
+          </div>
+          <form id="dashboard-tracking-form" class="search-form" novalidate>
+            <div class="form-field">
+              <label for="dashboard-delivery-order">Nomor Delivery Order</label>
+              <input
+                id="dashboard-delivery-order"
+                name="deliveryOrder"
+                type="text"
+                placeholder="Contoh: 2023001234"
+              />
+              <p class="field-error" data-error-for="deliveryOrder"></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Cari</button>
+            </div>
+          </form>
+          <div class="chip-list" aria-label="Contoh nomor delivery order">
+            <button type="button" class="chip-button" data-dashboard-do-example="2023001234">2023001234</button>
+            <button type="button" class="chip-button" data-dashboard-do-example="2023005678">2023005678</button>
+          </div>
+        </section>
+
+        <section id="dashboard-tracking-result" class="panel empty-state-panel" aria-live="polite">
+          <div class="empty-state">
+            <h2>Belum ada data yang ditampilkan</h2>
+            <p>Masukkan nomor delivery order lalu tekan tombol Cari.</p>
+          </div>
+        </section>
+
+        <section id="laporan-progress" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Laporan</p>
+              <h2>Monitoring Progress DO Bahan Ajar</h2>
+            </div>
+          </div>
+          <div id="progress-cards" class="report-grid"></div>
+        </section>
+
+        <section id="rekap-bahan-ajar" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Rekap</p>
+              <h2>Rekap Bahan Ajar</h2>
+            </div>
+          </div>
+          <div id="stock-recap" class="recap-grid"></div>
+        </section>
+
+        <section id="histori-transaksi" class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Histori</p>
+              <h2>Histori Transaksi Bahan Ajar</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nomor DO</th>
+                  <th>Nama</th>
+                  <th>Ekspedisi</th>
+                  <th>Status</th>
+                  <th>Tanggal Kirim</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <small>Demo SITTA UT <span data-current-year></span></small>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
